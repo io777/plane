@@ -11,27 +11,31 @@ from django.conf import settings
 from django.db import migrations, models
 
 
-class Migration(migrations.Migration):
+class CreateModelIfNotExists(migrations.CreateModel):
+    def database_forwards(self, app_label, schema_editor, from_state, to_state):
+        model = to_state.apps.get_model(app_label, self.name)
+        table_names = schema_editor.connection.introspection.table_names()
+        if model._meta.db_table in table_names:
+            return
+        super().database_forwards(app_label, schema_editor, from_state, to_state)
 
+
+class Migration(migrations.Migration):
     dependencies = [
         ("db", "0125_reset_project_deploy_board_identity"),
     ]
 
     operations = [
-        migrations.CreateModel(
+        CreateModelIfNotExists(
             name="AIChatThread",
             fields=[
                 (
                     "created_at",
-                    models.DateTimeField(
-                        auto_now_add=True, verbose_name="Created At"
-                    ),
+                    models.DateTimeField(auto_now_add=True, verbose_name="Created At"),
                 ),
                 (
                     "updated_at",
-                    models.DateTimeField(
-                        auto_now=True, verbose_name="Last Modified At"
-                    ),
+                    models.DateTimeField(auto_now=True, verbose_name="Last Modified At"),
                 ),
                 (
                     "id",
@@ -46,15 +50,11 @@ class Migration(migrations.Migration):
                 ),
                 (
                     "deleted_at",
-                    models.DateTimeField(
-                        blank=True, null=True, verbose_name="Deleted At"
-                    ),
+                    models.DateTimeField(blank=True, null=True, verbose_name="Deleted At"),
                 ),
                 (
                     "title",
-                    models.CharField(
-                        blank=True, default="New chat", max_length=255
-                    ),
+                    models.CharField(blank=True, default="New chat", max_length=255),
                 ),
                 (
                     "created_by",
@@ -109,20 +109,16 @@ class Migration(migrations.Migration):
                 "ordering": ("-updated_at",),
             },
         ),
-        migrations.CreateModel(
+        CreateModelIfNotExists(
             name="AIChatMessage",
             fields=[
                 (
                     "created_at",
-                    models.DateTimeField(
-                        auto_now_add=True, verbose_name="Created At"
-                    ),
+                    models.DateTimeField(auto_now_add=True, verbose_name="Created At"),
                 ),
                 (
                     "updated_at",
-                    models.DateTimeField(
-                        auto_now=True, verbose_name="Last Modified At"
-                    ),
+                    models.DateTimeField(auto_now=True, verbose_name="Last Modified At"),
                 ),
                 (
                     "id",
@@ -137,9 +133,7 @@ class Migration(migrations.Migration):
                 ),
                 (
                     "deleted_at",
-                    models.DateTimeField(
-                        blank=True, null=True, verbose_name="Deleted At"
-                    ),
+                    models.DateTimeField(blank=True, null=True, verbose_name="Deleted At"),
                 ),
                 (
                     "role",
