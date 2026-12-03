@@ -46,8 +46,10 @@ This fork adds a self-hosted AI chat assistant (Twenty CRM style) to Plane CE.
    - renumber the DB migrations to be the latest + fix their `dependencies`;
    - verify `CELERY_IMPORTS` still lists `plane.bgtasks.ai_chat_task`;
    - preserve the Caddy cache/compression rules when the web server configuration changes.
-3. Build only two images: `apps/api/Dockerfile.api` → backend (api, worker, beat-worker, migrator),
-   `apps/web/Dockerfile.web` → frontend. All other services stay on official `makeplane/*` images.
+3. Build application images: `apps/api/Dockerfile.api` → backend (api, worker, beat-worker, migrator),
+   `apps/web/Dockerfile.web` → frontend, `apps/live/Dockerfile.live` → live,
+   `apps/space/Dockerfile.space` → space. Production uses hardened local tags for these
+   services; admin/proxy remain on official images unless separately hardened.
 
 ## Runtime config
 
