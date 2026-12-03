@@ -9,7 +9,7 @@ import { action, computed, makeObservable, observable, reaction, runInAction } f
 import type { TAIChatMessage, TAIChatThread } from "@plane/services";
 import { AIChatService } from "@plane/services";
 // plane web store
-import type { RootStore } from "@/plane-web/store/root.store";
+import type { RootStore } from "@/store/root.store";
 
 const POLL_INTERVAL = 2000;
 const PANEL_STATE_KEY = "plane-ai-chat-panel-state";

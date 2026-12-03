@@ -9,13 +9,13 @@ import { createPortal } from "react-dom";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import { useSWRConfig } from "swr";
-import { Plus, Sparkles, X } from "lucide-react";
+import { AddOutline as Plus, CloseOutline as X, PlaneAi as Sparkles } from "@makeplane/propel/icons";
 // plane imports
 import { cn } from "@plane/utils";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import useKeypress from "@/hooks/use-keypress";
-import { useAIChat } from "@/plane-web/hooks/store";
+import { useAIChat } from "@/hooks/store";
 // local imports
 import { AIChatComposer } from "./composer";
 import { AIChatMessageList } from "./message-list";
@@ -39,11 +39,7 @@ export const AIChatDock = observer(function AIChatDock() {
   // (e.g. INSTANCE_INFORMATION), whose failure renders the maintenance screen.
   useEffect(() => {
     if (mutationNonce > 0) {
-      void mutate(
-        (key) => typeof key === "string" && /ISSUE|PROJECT/.test(key),
-        undefined,
-        { revalidate: true },
-      );
+      void mutate((key) => typeof key === "string" && /ISSUE|PROJECT/.test(key), undefined, { revalidate: true });
     }
   }, [mutationNonce, mutate]);
 

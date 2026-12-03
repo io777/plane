@@ -6,11 +6,11 @@
 
 import { useState } from "react";
 import { observer } from "mobx-react";
-import { ChevronDown, Trash2 } from "lucide-react";
+import { ChevronDownOutline as ChevronDown, DeleteOutline as Trash2 } from "@makeplane/propel/icons";
 // plane imports
 import { cn } from "@plane/utils";
 // hooks
-import { useAIChat } from "@/plane-web/hooks/store";
+import { useAIChat } from "@/hooks/store";
 
 type TAIChatThreadListProps = {
   workspaceSlug: string;

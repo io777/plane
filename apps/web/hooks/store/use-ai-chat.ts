@@ -8,7 +8,7 @@ import { useContext } from "react";
 // mobx store
 import { StoreContext } from "@/lib/store-context";
 // types
-import type { IAIChatStore } from "@/plane-web/store/ai-chat.store";
+import type { IAIChatStore } from "@/store/ai-chat.store";
 
 export const useAIChat = (): IAIChatStore => {
   const context = useContext(StoreContext);

@@ -7,11 +7,11 @@
 import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { observer } from "mobx-react";
-import { CircleArrowUp } from "lucide-react";
+import { ArrowUpOutline as CircleArrowUp } from "@makeplane/propel/icons";
 // plane imports
 import { cn } from "@plane/utils";
 // hooks
-import { useAIChat } from "@/plane-web/hooks/store";
+import { useAIChat } from "@/hooks/store";
 
 type TAIChatComposerProps = {
   workspaceSlug: string;

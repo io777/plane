@@ -14,7 +14,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("db", "0121_alter_estimate_type"),
+        ("db", "0125_reset_project_deploy_board_identity"),
     ]
 
     operations = [

@@ -14,7 +14,7 @@ const ProfileSettingsModal = lazy(() =>
 );
 
 const AIChatDock = lazy(() =>
-  import("@/plane-web/components/ai-chat/dock").then((module) => ({
+  import("@/components/ai-chat/dock").then((module) => ({
     default: module.AIChatDock,
   }))
 );

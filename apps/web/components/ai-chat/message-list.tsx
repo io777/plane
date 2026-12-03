@@ -6,11 +6,11 @@
 
 import { useEffect, useRef } from "react";
 import { observer } from "mobx-react";
-import { Sparkles } from "lucide-react";
+import { PlaneAi as Sparkles } from "@makeplane/propel/icons";
 // components
 import { RichTextEditor } from "@/components/editor/rich-text";
 // hooks
-import { useAIChat } from "@/plane-web/hooks/store";
+import { useAIChat } from "@/hooks/store";
 
 /**
  * The backend sends markdown; convert it minimally for the read-only editor:
