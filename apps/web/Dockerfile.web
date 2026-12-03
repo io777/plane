@@ -90,20 +90,20 @@ RUN XCADDY_SKIP_CLEANUP=1 xcaddy build \
 # go-jose v4 is also Caddy's own pin; CVE-2026-116587 is fixed in v4.1.6.
 RUN cd "$(find /tmp -maxdepth 1 -name 'buildenv_*' -type d | head -1)" && \
     go get golang.org/x/crypto@v0.57.0 && \
-    go get golang.org/x/net@v0.62.0 && \
     go get golang.org/x/text@v0.42.0 && \
     go get google.golang.org/grpc@v1.83.2 && \
     go get go.opentelemetry.io/otel@v1.46.0 && \
     go get go.opentelemetry.io/otel/sdk@v1.46.0 && \
     go get github.com/go-jose/go-jose/v4@v4.1.6 && \
+    go get golang.org/x/net@v0.62.0 && \
     go mod tidy && \
     go build -o /usr/bin/caddy -ldflags "-w -s" -trimpath .
 
 # `go get` resolves a module backwards rather than failing when pins conflict,
-# so assert the binary really carries the pinned grpc: a silent downgrade must
-# fail the build instead of shipping a caddy that only looks patched.
+# so assert the binary really carries the pinned grpc and x/net versions.
 RUN go version -m /usr/bin/caddy | grep -qE 'google\.golang\.org/grpc[[:space:]]v1\.83\.2[[:space:]]' \
-    || { echo "caddy was not built against the pinned grpc -- check the go get floors" >&2; exit 1; }
+    && go version -m /usr/bin/caddy | grep -qE 'golang\.org/x/net[[:space:]]v0\.62\.0[[:space:]]' \
+    || { echo "caddy was not built against the pinned security versions" >&2; exit 1; }
 
 FROM caddy:2.11.4-alpine AS production
 
